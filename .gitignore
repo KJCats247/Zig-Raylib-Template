@@ -1,0 +1,16 @@
+# Zig Stuff
+zig-out/
+.zig-cache/
+zig-pkg/
+
+# Binaries
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Don't know what this is, will just include it
+.DS_Store
