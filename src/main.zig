@@ -1,4 +1,5 @@
 const rl = @import("raylib");
+const Color = @import("color.zig");
 
 /// **InitRL**
 /// Inits raylib with opinionated options
