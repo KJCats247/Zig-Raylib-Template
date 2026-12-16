@@ -44,14 +44,14 @@ pub fn fromRaylib(rlc: rl.Color) Color {
 }
 
 /// **withAlpha**
-/// create an RGBA version of the RGB color
+/// create an ARGB version of the RGB color
 ///
 /// **Parameters**
 /// *self*: this Color
 /// *a*: alpha value (0-255)
 ///
 /// **Returns**
-/// Returns the RGBA color
+/// Returns the ARGB color
 pub fn withAlpha(self: Color, a: u8) Color {
     return .{ .r = self.r, .g = self.g, .b = self.b, .a = a };
 }
@@ -63,7 +63,7 @@ pub fn withAlpha(self: Color, a: u8) Color {
 /// *rgb*: The hexcode in the format 0xRRGGBB
 ///
 /// **Returns**
-/// Returns the RGBA color with alpha set to 255
+/// Returns the ARGB color with alpha set to 255
 pub fn hex(comptime rgb: u24) Color {
     return .{
         .r = @truncate(rgb >> 16),
@@ -73,18 +73,18 @@ pub fn hex(comptime rgb: u24) Color {
 }
 
 /// **hexAlpha**
-/// Creates a color from a hexcode with rgba
+/// Creates a color from a hexcode with argb
 ///
 /// **Parameters**
-/// *rgba*: The hexcode in the format 0xRRGGBBAA
+/// *argb*: The hexcode in the format 0xAARRGGBB
 ///
 /// **Returns**
-/// Returns the RGBA color
-pub fn hexAlpha(comptime rgba: u32) Color {
+/// Returns the ARGB color
+pub fn hexAlpha(comptime argb: u32) Color {
     return .{
-        .r = @truncate(rgba >> 24),
-        .g = @truncate(rgba >> 16),
-        .b = @truncate(rgba >> 8),
-        .a = @truncate(rgba),
+        .a = @truncate(argb >> 24),
+        .r = @truncate(argb >> 16),
+        .g = @truncate(argb >> 8),
+        .b = @truncate(argb),
     };
 }
