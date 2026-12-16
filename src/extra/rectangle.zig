@@ -85,7 +85,6 @@ pub const Movable = struct {
             const smooth_t = t * t * (3.0 - 2.0 * t);
 
             rect.pos = self.start.lerp(self.target, smooth_t);
-            rl.drawText(rl.textFormat("Moved for %.1f seconds", .{self.elapsed}), 10, 10, 40, .white);
         }
     }
 };
